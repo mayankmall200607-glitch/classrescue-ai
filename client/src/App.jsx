@@ -123,7 +123,24 @@ export default function App() {
         />
 
         <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-6 sm:px-6 lg:px-8">
-          {loadError && (
+          {state?.demoMode && (
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-blue-200/80 bg-blue-50/70 px-4 py-2.5 text-xs text-blue-900">
+              <div className="flex items-center gap-2">
+                <Info className="h-4 w-4 shrink-0 text-blue-600" />
+                <span>
+                  <strong>Interactive Demo Mode</strong> — Running locally in your browser with full AI disruption resolution, clash validation, and persistent storage (<code className="rounded bg-blue-100 px-1 py-0.5 text-[11px]">localStorage</code>).
+                </span>
+              </div>
+              <button
+                onClick={() => setActiveTab('settings')}
+                className="font-semibold text-blue-700 underline hover:text-blue-900"
+              >
+                Connect Backend
+              </button>
+            </div>
+          )}
+
+          {loadError && !state?.demoMode && (
             <div className="mb-4 flex items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-xs text-amber-900">
               <span>Showing cached data. API warning: {loadError}</span>
               <button onClick={refreshState} className="font-semibold underline">

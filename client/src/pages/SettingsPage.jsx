@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { CheckCircle2, Cpu, Database, RotateCcw, Save, ShieldCheck } from 'lucide-react';
-import { resetDemo, saveSettings } from '../api.js';
+import { API_BASE_URL, resetDemo, saveSettings } from '../api.js';
 
 export default function SettingsPage({ state, onStateChange, onNotify }) {
   const [form, setForm] = useState({
@@ -76,15 +76,28 @@ export default function SettingsPage({ state, onStateChange, onNotify }) {
         <div className="cr-card p-5 space-y-2">
           <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
             <Database className="h-4 w-4 text-blue-600" />
-            Persistent Storage
+            Backend & Storage
           </div>
           <div className="text-xs text-slate-600">
-            Engine: <strong className="text-slate-900">SQLite (node:sqlite)</strong>
+            Mode:{' '}
+            <strong className="text-slate-900">
+              {state.demoMode
+                ? 'Interactive Demo Mode (localStorage)'
+                : `Live Backend API (${API_BASE_URL || 'same-origin /api'})`}
+            </strong>
           </div>
           <div className="flex items-center gap-1.5 text-xs font-medium text-emerald-700">
             <ShieldCheck className="h-3.5 w-3.5" />
-            Timetable changes persist across refreshes
+            {state.demoMode
+              ? 'All features work offline; changes persist in browser'
+              : 'SQLite persistence active across refreshes'}
           </div>
+          {state.demoMode && (
+            <p className="text-[11px] text-slate-500 pt-0.5">
+              To connect a deployed Express backend, set{' '}
+              <code className="rounded bg-slate-100 px-1 py-0.5">VITE_API_URL</code> in Vercel Environment Variables and redeploy.
+            </p>
+          )}
           <div className="pt-2">
             <button onClick={handleReset} disabled={resetting} className="cr-btn-danger text-xs">
               <RotateCcw className={`h-3.5 w-3.5 ${resetting ? 'animate-spin' : ''}`} />
